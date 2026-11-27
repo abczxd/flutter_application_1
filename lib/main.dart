@@ -31,6 +31,10 @@ void main() {
         "Вы выбрали: пицца №${menu.entries.elementAt(number).key} за ${menu.entries.elementAt(number).value} тг.",
       );
     }
+    print("Вывожу forEach");
+    menu.forEach((key, value) => print('Key is $key and value is $value'));
+    print("Вывожу where, где значение больше 1800");
+    print(menu.values.where((value) => value > 1800).toList());
   }
 
   void addSize() {
@@ -111,6 +115,16 @@ void main() {
   }
 
   changeOrder();
+
+  final CheckCard = () {
+    stdout.write('У вас есть скидочная карта? (Y/N):    ');
+    String? cardAnswer = stdin.readLineSync();
+    if (cardAnswer == "Y" || cardAnswer == "y") {
+      print('Вы получаете 10% скидку на общий чек.');
+    } else {
+      print('Вы не получаете скидку на общий чек.');
+    }
+  };
   dynamic sum = 0;
   stdout.write('У вас есть скидочная карта? (Y/N):    ');
   String? cardAnswer = stdin.readLineSync();
